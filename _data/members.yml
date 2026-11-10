@@ -96,7 +96,7 @@
       links:
         paper: https://doi.org/10.1007/s12555-025-0537-0
         arxiv: https://arxiv.org/abs/2506.05165
-        project: https://sites.google.com/view/action-lipo
+        project: /lipo/
 
 - name: Chanwoo Seon
   slug: chanwoo-seon
