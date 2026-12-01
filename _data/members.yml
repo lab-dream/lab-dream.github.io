@@ -247,10 +247,6 @@
   group: undergraduate
   interests: [Manipulation, Imitation Learning]
 
-- name: 김원빈
-  group: undergraduate
-  interests: [Vision Model, Imitation Learning]
-
 # ── Alumni ───────────────────────────────────────────────────
 - name: Kyong-min Kim
   name_ko: 김경민
