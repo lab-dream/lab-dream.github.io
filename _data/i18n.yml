@@ -133,6 +133,7 @@ ko:
 
   robots:
     link: 공식 문서
+    soon: 도입 예정
 
   contact:
     email: 이메일
@@ -296,6 +297,7 @@ en:
 
   robots:
     link: Official docs
+    soon: Coming soon
 
   contact:
     email: Email

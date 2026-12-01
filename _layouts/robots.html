@@ -15,7 +15,7 @@ layout: page
           <div class="robot__media"><img src="{{ r.image | relative_url }}" alt="{{ r.maker }} {{ r.name }}" loading="lazy"></div>
           {%- endif %}
           <div class="robot__body">
-            <p class="robot__maker">{{ r.maker }}</p>
+            <p class="robot__maker">{{ r.maker }}{% if r.soon %} <span class="robot__soon">{{ t.robots.soon }}</span>{% endif %}</p>
             <h3>{{ r.name }}</h3>
             <p class="robot__summary">{% include tr.html obj=r key="summary" %}</p>
             {%- assign r_tags = r[tag_key] | default: r.tags %}

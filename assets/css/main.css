@@ -644,6 +644,7 @@ a.project__badge:hover { background: var(--burgundy); color: #fff; }
 .robot__media img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
 .robot__body { padding: 22px 24px 24px; display: grid; gap: 10px; align-content: start; flex: 1; }
 .robot__maker { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--champagne-ink); }
+.robot__soon { margin-left: 6px; font-size: 11px; letter-spacing: .08em; color: var(--wine); background: var(--champagne-grad); padding: 3px 7px; border-radius: 5px; }
 .robot h3 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
 .robot__summary { color: var(--ink-soft); font-size: 14.5px; line-height: 1.7; }
 .robot__link { font-size: 13.5px; font-weight: 600; color: var(--burgundy); }

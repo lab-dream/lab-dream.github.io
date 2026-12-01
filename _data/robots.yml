@@ -7,6 +7,7 @@
 #    name     : 화면에 보일 이름 (번역하지 않음)
 #    maker    : 제조사
 #    image    : (선택) 사진 경로. 없으면 사진 없는 카드로 표시
+#    soon     : (선택) true 면 '도입 예정 / Coming soon' 표시
 #    summary_ko / summary_en : 한 줄 소개
 #    tags     : 키워드 (언어별로 다르면 tags_ko / tags_en)
 #    url      : (선택) 공식 문서·사이트
@@ -45,6 +46,16 @@
         A compact bipedal humanoid about 1.3 m tall, for walking and whole-body motion research.
       tags: [Bipedal, Compact Humanoid]
       url: https://www.unitree.com/g1/
+
+    - name: AI Sapiens
+      maker: ROBOTIS
+      soon: true
+      summary_ko: >-
+        DYNAMIXEL 액추에이터 기반 오픈소스 이족 보행 휴머노이드. 보행 강화학습과 모방학습 연구용.
+      summary_en: >-
+        An open-source bipedal humanoid built on DYNAMIXEL actuators, for locomotion reinforcement learning and
+        imitation learning research.
+      tags: [Open Source, Bipedal]
 
 - id: mobile-manipulators
   title_ko: 이동형 양팔 로봇
