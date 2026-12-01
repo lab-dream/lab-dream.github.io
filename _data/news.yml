@@ -23,6 +23,19 @@
     and 2nd in Manipulator. The humanoid team newly applied reinforcement learning–based walking control this year. 🏆
     [JoongAng Ilbo](https://news.nate.com/view/20261127n13491) [RO:BIT](/robit/)
 
+- date: 2026-11-05
+  tag: grant
+  text_ko: >-
+    산업통상부 로봇산업기술개발사업 과제에 선정되었습니다. *보행 강화학습 연구 및 조작 모방학습 데이터 확보를 위한
+    오픈소스 기반 보급형 휴머노이드 플랫폼 기술 개발* (총 40억 원, 로보티즈 주관, 엑스와이지·포항공대·광운대 공동연구).
+    DREAM Lab.은 강화학습 기반 모션 학습과 Sim2Real을 맡습니다. [로봇신문](https://www.irobotnews.com/news/articleView.html?idxno=49410)
+  text_en: >-
+    DREAM Lab. won a grant from the Ministry of Trade, Industry and Resources (MOTIR) Robot Industry Technology Development
+    Program — *Development of an open-source, affordable humanoid platform for locomotion reinforcement learning and
+    manipulation imitation-learning data* (KRW 4 billion; led by ROBOTIS with XYZ, POSTECH, and Kwangwoon University).
+    Our lab leads reinforcement learning–based motion learning and Sim2Real.
+    [The Robot Times](https://www.irobotnews.com/news/articleView.html?idxno=49410)
+
 - date: 2026-11-02
   tag: paper
   text_ko: >-

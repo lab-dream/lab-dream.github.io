@@ -72,6 +72,30 @@
   tags_ko: [VLA, Physical AI, 제약 추론, 고정밀 조작]
   tags_en: [VLA, Physical AI, Constraint Reasoning, High-Precision Manipulation]
 
+- title: Open-source Humanoid
+  title_ko: 오픈소스 휴머노이드
+  sponsors: [ROBOTIS, MOTIR]
+  status: ongoing
+  members: [Junho An, Chanwoo Seon, Sanghun Moon, 어재혁]
+  official_title_ko: 보행 강화학습 연구 및 조작 모방학습 데이터 확보를 위한 오픈소스 기반 보급형 휴머노이드 플랫폼 기술 개발
+  official_title_en: >-
+    Development of an Open-Source, Affordable Humanoid Platform for Locomotion Reinforcement Learning Research and
+    Manipulation Imitation-Learning Data Collection
+  agency_ko: 한국산업기술기획평가원 (KEIT) · 산업통상부 (로봇산업기술개발사업)
+  agency_en: KEIT · Ministry of Trade, Industry and Resources (Robot Industry Technology Development Program)
+  period: 2026.08.01 ~ 2028.04.30
+  description_ko: >-
+    국산 핵심 부품과 오픈소스 하드웨어·소프트웨어를 적용한 보급형 2족 보행 휴머노이드 플랫폼과, 강화학습·모방학습 행동 데이터를
+    수집·관리·공유하는 피지컬 AI 인프라를 개발합니다. DREAM Lab.은 Isaac Lab·MuJoCo 기반 시뮬레이션 환경과 Sim2Real 학습 기반을
+    구축하고, 강화학습 기반 모션 라이브러리와 동작 사이를 부드럽게 잇는 연속 전환 정책을 개발합니다.
+  description_en: >-
+    An affordable bipedal humanoid built on domestic core components and open-source hardware and software, together with
+    a Physical AI infrastructure for collecting, managing, and sharing reinforcement- and imitation-learning data.
+    DREAM Lab. builds the Isaac Lab and MuJoCo simulation environments and the Sim2Real pipeline, and develops an
+    RL-based motion library with policies that transition smoothly between skills.
+  tags_ko: [오픈소스, 이족 보행, 강화학습, Sim2Real, 휴머노이드]
+  tags_en: [Open Source, Bipedal Walking, Reinforcement Learning, Sim2Real, Humanoid]
+
 - title: BGF Logistics Automation
   title_ko: BGF 물류 자동화
   sponsors: [ROBOTIS, MOTIR]
