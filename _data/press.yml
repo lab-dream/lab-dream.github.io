@@ -13,6 +13,16 @@
 # ─────────────────────────────────────────────────────────────
 
 # ── 연구실 관련 ────────────────────────────────────────────────
+- date: "2026-10-21"
+  title: "[기고] 휴머노이드 시대, 현장에서 기회를 찾자"
+  outlet_ko: 세계일보
+  outlet_en: Segye Times
+  url: https://www.segye.com/newsView/20261021518347
+  kind: article
+  scope: lab
+  note: 박수한 교수 기고, 휴머노이드 현장 실증과 데이터 공유
+  note_en: "Op-ed by Prof. Suhan Park on field deployment and data sharing for humanoids"
+
 - date: "2026-09-18"
   title: 광운대, AI 활용 수업 혁신 사례 7건 공개
   outlet_ko: 서울신문

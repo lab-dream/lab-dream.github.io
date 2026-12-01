@@ -10,6 +10,19 @@
 #            사이트 안 페이지는 /로 시작해서 적습니다 → [안내 페이지](/ros2_special_lecture/)
 # ─────────────────────────────────────────────────────────────
 
+- date: 2026-11-14
+  tag: award
+  text_ko: >-
+    박수한 교수가 지도하는 로봇게임단 **RO:BIT**이 제21회 국제로봇콘테스트에서 **대통령상** 등 총 5개 상을 받았습니다.
+    지능형 휴머노이드 부문 1위(대통령상)와 2위(산업통상부장관상), 씨름로봇 부문 2위와 3위, 매니퓰레이터 부문 2위입니다.
+    휴머노이드팀은 올해 강화학습 기반 보행 제어를 새로 적용했습니다. 🏆
+    [중앙일보](https://news.nate.com/view/20261127n13491) [RO:BIT](/robit/)
+  text_en: >-
+    **RO:BIT**, the robot team advised by Prof. Suhan Park, won five awards at the 21st International Robot Contest,
+    including the **Presidential Award** — 1st and 2nd place in Intelligent Humanoid, 2nd and 3rd in Robot Ssireum,
+    and 2nd in Manipulator. The humanoid team newly applied reinforcement learning–based walking control this year. 🏆
+    [JoongAng Ilbo](https://news.nate.com/view/20261127n13491) [RO:BIT](/robit/)
+
 - date: 2026-11-02
   tag: paper
   text_ko: >-

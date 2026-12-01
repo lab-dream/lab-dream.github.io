@@ -21,6 +21,17 @@ button_ko: RO:BIT 홈페이지 더 알아보기
 button_en: Visit the RO:BIT website
 
 achievements:
+  - date: "2026-11"
+    title_ko: 제21회 국제로봇콘테스트
+    title_en: The 21st International Robot Contest
+    result_ko: 지능형 휴머노이드 1위 · 대통령상 (총 5개 상)
+    result_en: 1st Place, Intelligent Humanoid · Presidential Award (5 awards in total)
+    note_ko: 지능형 휴머노이드 1·2위, 씨름로봇 2·3위, 매니퓰레이터 2위 (대구 엑스코)
+    note_en: 1st and 2nd in Intelligent Humanoid, 2nd and 3rd in Robot Ssireum, 2nd in Manipulator (EXCO, Daegu)
+    links:
+      - label: 중앙일보
+        url: https://news.nate.com/view/20261127n13491
+
   - date: "2026-09"
     title_ko: 2026 육군참모총장배 국방로봇경진대회
     title_en: 2026 Army Chief of Staff Cup National Defense Robot Competition
