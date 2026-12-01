@@ -422,6 +422,7 @@ a.au--lab:hover { text-decoration: underline; text-underline-offset: 3px; text-d
 .member-group__head h2 { font-family: var(--font-display); font-size: 30px; font-weight: 500; }
 html[lang="ko"] .member-group__head h2 { font-weight: 600; letter-spacing: -.03em; }
 .member-group__head span { color: var(--champagne-ink); font-family: var(--font-serif); font-size: 18px; }
+.member-group__head .member-group__more { margin-left: auto; align-self: center; }
 
 .prof { display: grid; grid-template-columns: 250px 1fr; gap: 52px; align-items: start; }
 .prof__photo { position: relative; }

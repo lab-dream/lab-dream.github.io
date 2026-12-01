@@ -90,6 +90,8 @@ ko:
     pi_label: 연구책임자 (PI)
     view_profile: 소개 보기
     prof_profile: 교수 소개
+    robots: 연구실 로봇
+    robots_more: 로봇 페이지 보기
     back: 구성원 목록으로
     contact_info: 연락처
     f_name: 이름
@@ -254,6 +256,8 @@ en:
     pi_label: Principal Investigator (PI)
     view_profile: View profile
     prof_profile: Professor
+    robots: Our Robots
+    robots_more: See all robots
     back: All members
     contact_info: Contact
     f_name: Name

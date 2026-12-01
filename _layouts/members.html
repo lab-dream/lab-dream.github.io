@@ -98,5 +98,28 @@ layout: page
     </ul>
   </section>
   {%- endif %}
+
+  {%- comment %} 연구실 로봇 — _data/robots.yml 에서 불러와 로봇 페이지로 연결 {% endcomment %}
+  {%- assign robots_url = t.prefix | append: '/robots/' | relative_url %}
+  {%- assign robot_count = 0 %}{% for g in site.data.robots %}{% assign robot_count = robot_count | plus: g.robots.size %}{% endfor %}
+  {%- if robot_count > 0 %}
+  <section class="member-group" aria-label="{{ t.members.robots }}">
+    <div class="member-group__head"><h2>{{ t.members.robots }}</h2><span>{{ robot_count }}</span><a class="pill pill--go member-group__more" href="{{ robots_url }}">{{ t.members.robots_more }}</a></div>
+    <div class="member-grid">
+      {%- for g in site.data.robots %}{% for r in g.robots %}
+      <article class="member member--linked">
+        <a class="member__open" href="{{ robots_url }}#{{ g.id }}">
+          <div class="member__photo">
+            {%- if r.image %}<img src="{{ r.image | relative_url }}" alt="{{ r.maker }} {{ r.name }}" loading="lazy">
+            {%- else %}<span class="member__initial" aria-hidden="true">{{ r.name | slice: 0 }}</span>{% endif -%}
+          </div>
+          <h3 class="member__name">{{ r.name }}</h3>
+        </a>
+        <p class="member__program">{{ r.maker }}{% if r.soon %} <span class="robot__soon">{{ t.robots.soon }}</span>{% endif %}</p>
+      </article>
+      {%- endfor %}{% endfor %}
+    </div>
+  </section>
+  {%- endif %}
   <div class="page-end"></div>
 </div>
