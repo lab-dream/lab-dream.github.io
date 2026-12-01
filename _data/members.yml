@@ -235,6 +235,13 @@
   photo: /assets/img/members/jeonghwa-lee.jpg
   interests: [Manipulation, Imitation Learning]
 
+- name: Yongjae Lee
+  name_ko: 이용재
+  group: undergraduate
+  photo: /assets/img/members/yongjae-lee.jpg
+  interests: [Manipulation, Digital Twin]
+  github: https://github.com/Yongjae-0804
+
 - name: 어재혁
   group: undergraduate
   interests: [Reinforcement Learning, Robot Locomotion]
