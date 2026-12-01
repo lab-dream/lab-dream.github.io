@@ -19,6 +19,7 @@ GitHub Pages가 기본 제공하는 Jekyll로 빌드되므로 **별도 빌드 �
 | 언론 보도 · 산업/연구 동향 기사 | `_data/press.yml` |
 | 연구실 수상 실적 | `_data/awards.yml` |
 | 연구 주제 / 과제 | `_data/research.yml`, `_data/projects.yml` |
+| 보유 로봇 (Robots 페이지) | `_data/robots.yml` |
 | 세미나·행사 | `_data/events.yml` |
 | 유튜브 영상 | `_data/videos.yml` |
 | 홈 화면 문구, 첫 화면 사진 슬라이드, 모집 공고, 연구 분야 | `_data/home.yml` |

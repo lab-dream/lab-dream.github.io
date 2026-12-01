@@ -131,6 +131,9 @@ ko:
       ko: 한국어
       en: 영어
 
+  robots:
+    link: 공식 문서
+
   contact:
     email: 이메일
     phone: 전화
@@ -290,6 +293,9 @@ en:
     languages:
       ko: Korean
       en: English
+
+  robots:
+    link: Official docs
 
   contact:
     email: Email

@@ -1,0 +1,113 @@
+# ─────────────────────────────────────────────────────────────
+#  Robots — 연구실 보유 로봇  (Robots 페이지, /robots/)
+#
+#  그룹(groups) 순서와 그룹 안 로봇 순서대로 표시됩니다.
+#  title_ko / title_en : 그룹 제목
+#  robots:
+#    name     : 화면에 보일 이름 (번역하지 않음)
+#    maker    : 제조사
+#    image    : (선택) 사진 경로. 없으면 사진 없는 카드로 표시
+#    summary_ko / summary_en : 한 줄 소개
+#    tags     : 키워드 (언어별로 다르면 tags_ko / tags_en)
+#    url      : (선택) 공식 문서·사이트
+# ─────────────────────────────────────────────────────────────
+
+- id: humanoids
+  title_ko: 휴머노이드
+  title_en: Humanoids
+  robots:
+    - name: IGRIS-C
+      maker: ROBROS
+      image: /images/igris.jpg
+      summary_ko: >-
+        키 154cm 미드사이즈 풀바디 휴머노이드. 31자유도 바디와 텐던 구동 11자유도 핸드, QDD 액추에이터.
+        이족 보행, 전신 조작, 물류 현장 실증에 활용.
+      summary_en: >-
+        A 154 cm mid-size full-body humanoid with a 31-DoF body, tendon-driven 11-DoF hands, and QDD actuators.
+        Used for bipedal walking, whole-body manipulation, and logistics field demonstrations.
+      tags: [Full-body Humanoid, 31-DoF, QDD]
+      url: https://robros.co.kr/
+
+    - name: IGRIS-C MAX
+      maker: ROBROS
+      summary_ko: >-
+        IGRIS-C보다 무거운 물체를 다루도록 설계된 ROBROS 휴머노이드. 고하중 양팔 조작 연구용.
+      summary_en: >-
+        A ROBROS humanoid built to handle heavier payloads than IGRIS-C, for heavy-load bimanual manipulation.
+      tags: [Full-body Humanoid, High Payload]
+      url: https://robros.co.kr/
+
+    - name: G1
+      maker: Unitree
+      summary_ko: >-
+        키 약 1.3m 소형 이족 보행 휴머노이드. 보행과 전신 동작 연구용.
+      summary_en: >-
+        A compact bipedal humanoid about 1.3 m tall, for walking and whole-body motion research.
+      tags: [Bipedal, Compact Humanoid]
+      url: https://www.unitree.com/g1/
+
+- id: mobile-manipulators
+  title_ko: 이동형 양팔 로봇
+  title_en: Mobile Bimanual Robots
+  robots:
+    - name: AI Worker FFW-SG2 (A)
+      maker: ROBOTIS
+      image: /images/aiworker.jpg
+      summary_ko: >-
+        Physical AI용 세미-휴머노이드. 양팔과 그리퍼, 옴니 이동 베이스. ZED Mini 헤드캠, RealSense D405 핸드캠,
+        LiDAR 탑재. 원격조작 데이터 수집과 모방학습 정책 학습에 활용.
+      summary_en: >-
+        A semi-humanoid for Physical AI with two arms, grippers, and an omnidirectional base, carrying a ZED Mini
+        head camera, RealSense D405 wrist cameras, and LiDAR. Used for teleoperated data collection and imitation learning.
+      tags: [Semi-humanoid, Dual Arm, Mobile Base]
+      url: https://ai.robotis.com/ai_worker/hardware_ai_worker
+
+    - name: AI Worker FFW-SG2 (B)
+      maker: ROBOTIS
+      image: /images/aiworker.jpg
+      summary_ko: >-
+        Physical AI용 세미-휴머노이드. 양팔과 그리퍼, 옴니 이동 베이스. ZED Mini 헤드캠, RealSense D405 핸드캠,
+        LiDAR 탑재. 원격조작 데이터 수집과 모방학습 정책 학습에 활용.
+      summary_en: >-
+        A semi-humanoid for Physical AI with two arms, grippers, and an omnidirectional base, carrying a ZED Mini
+        head camera, RealSense D405 wrist cameras, and LiDAR. Used for teleoperated data collection and imitation learning.
+      tags: [Semi-humanoid, Dual Arm, Mobile Base]
+      url: https://ai.robotis.com/ai_worker/hardware_ai_worker
+
+- id: arms
+  title_ko: 로봇 팔
+  title_en: Robot Arms
+  robots:
+    - name: Franka Research 3 (FR3)
+      maker: Franka Robotics
+      summary_ko: >-
+        모든 관절에 토크 센서를 단 7자유도 연구용 로봇 팔. 가반하중 3kg, 작업 반경 855mm.
+        임피던스 제어와 접촉이 많은 조작 연구에 활용.
+      summary_en: >-
+        A 7-DoF research arm with torque sensing in every joint, 3 kg payload and 855 mm reach,
+        for impedance control and contact-rich manipulation.
+      tags: [7-DoF, Joint Torque Sensing]
+      url: https://franka.de/franka-research-3
+
+    - name: OpenMANIPULATOR-Y (OMY) Leader / Follower
+      maker: ROBOTIS
+      image: /images/omy.jpg
+      summary_ko: >-
+        DYNAMIXEL-Y 기반 6자유도 매니퓰레이터. 리더 암과 팔로워 암 한 쌍으로 원격조작 모방학습 데이터 수집.
+        ROS 2, LeRobot 연동.
+      summary_en: >-
+        A 6-DoF manipulator built on DYNAMIXEL-Y, used as a leader–follower pair to collect teleoperation data
+        for imitation learning, with ROS 2 and LeRobot support.
+      tags: [6-DoF, Leader–Follower, Teleoperation]
+      url: https://ai.robotis.com/omy/introduction_omy.html
+
+    - name: OpenArm
+      maker: Enactic
+      image: /images/openarm.jpg
+      summary_ko: >-
+        완전 오픈소스 7자유도 휴머노이드 로봇 팔. 높은 백드라이버빌리티와 컴플라이언스, 양방향 포스 피드백 원격조작 지원.
+      summary_en: >-
+        A fully open-source 7-DoF humanoid arm with high backdrivability and compliance, supporting bilateral
+        force-feedback teleoperation.
+      tags: [Open Source, 7-DoF, Force Feedback]
+      url: https://openarm.dev/

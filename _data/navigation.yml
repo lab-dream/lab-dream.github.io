@@ -6,6 +6,9 @@
 - url: /research/
   title_ko: 연구
   title_en: Research
+- url: /robots/
+  title_ko: 로봇
+  title_en: Robots
 - url: /publications/
   title_ko: 논문
   title_en: Publications

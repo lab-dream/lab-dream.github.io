@@ -1,0 +1,33 @@
+---
+layout: page
+---
+{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign tag_key = "tags_" | append: page.lang -%}
+<section class="section section--tight">
+  <div class="wrap">
+    {%- for g in site.data.robots %}
+    <section class="robot-group" id="{{ g.id }}" aria-labelledby="{{ g.id }}-title">
+      <h2 id="{{ g.id }}-title">{% include tr.html obj=g key="title" %}</h2>
+      <div class="robot-grid">
+        {%- for r in g.robots %}
+        <article class="robot">
+          {%- if r.image %}
+          <div class="robot__media"><img src="{{ r.image | relative_url }}" alt="{{ r.maker }} {{ r.name }}" loading="lazy"></div>
+          {%- endif %}
+          <div class="robot__body">
+            <p class="robot__maker">{{ r.maker }}</p>
+            <h3>{{ r.name }}</h3>
+            <p class="robot__summary">{% include tr.html obj=r key="summary" %}</p>
+            {%- assign r_tags = r[tag_key] | default: r.tags %}
+            {%- if r_tags %}
+            <ul class="chip-list chip-list--sm">{% for tg in r_tags %}<li>{{ tg }}</li>{% endfor %}</ul>
+            {%- endif %}
+            {%- if r.url %}<a class="robot__link" href="{{ r.url }}">{{ t.robots.link }} ↗</a>{% endif %}
+          </div>
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endfor %}
+  </div>
+</section>
