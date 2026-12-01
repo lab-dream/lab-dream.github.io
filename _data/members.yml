@@ -247,6 +247,22 @@
   group: undergraduate
   interests: [Manipulation, Imitation Learning]
 
+- name: 김근형
+  group: undergraduate
+  interests: [Manipulation, Robot Vision]
+
+- name: 박지원
+  group: undergraduate
+  interests: [Manipulation, Imitation Learning]
+
+- name: 최범수
+  group: undergraduate
+  interests: [Manipulation, Robot Vision]
+
+- name: 신태하
+  group: undergraduate
+  interests: [Manipulation, Imitation Learning]
+
 # ── Alumni ───────────────────────────────────────────────────
 - name: Kyong-min Kim
   name_ko: 김경민
