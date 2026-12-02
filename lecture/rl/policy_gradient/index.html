@@ -1,0 +1,555 @@
+---
+# Empty front matter so Jekyll processes the analytics include below.
+# sitemap: false keeps this lecture page out of the search-engine sitemap.
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Gradient Code Guide</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<style>
+:root {
+  --bg: #f7f7f5;
+  --panel: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #5f6368;
+  --line: #d9d9d6;
+  --actor: #2563eb;
+  --actor-soft: #dbe6fd;
+  --critic: #c2410c;
+  --critic-soft: #fde4d6;
+  --env: #15803d;
+  --env-soft: #dcf2e3;
+  --todo: #a21caf;
+  --todo-soft: #f6e1f8;
+  --code-bg: #f1f1ee;
+  --edge: #9aa0a6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161618;
+    --panel: #1f1f22;
+    --ink: #ececec;
+    --muted: #a3a3a8;
+    --line: #36363b;
+    --actor: #7aa2f7;
+    --actor-soft: #1e2a45;
+    --critic: #f0965f;
+    --critic-soft: #3d2618;
+    --env: #5fc98a;
+    --env-soft: #173324;
+    --todo: #e28be8;
+    --todo-soft: #3a1d3c;
+    --code-bg: #2a2a2e;
+    --edge: #6b6f75;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161618;
+  --panel: #1f1f22;
+  --ink: #ececec;
+  --muted: #a3a3a8;
+  --line: #36363b;
+  --actor: #7aa2f7;
+  --actor-soft: #1e2a45;
+  --critic: #f0965f;
+  --critic-soft: #3d2618;
+  --env: #5fc98a;
+  --env-soft: #173324;
+  --todo: #e28be8;
+  --todo-soft: #3a1d3c;
+  --code-bg: #2a2a2e;
+  --edge: #6b6f75;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 -apple-system, "Segoe UI", "Malgun Gothic", Roboto, sans-serif;
+}
+main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.9rem; margin: 0 0 4px; }
+h2 { font-size: 1.3rem; margin: 48px 0 12px; }
+h3 { font-size: 1.05rem; margin: 20px 0 8px; }
+p { margin: 8px 0; }
+.lead { color: var(--muted); margin-bottom: 24px; }
+code, .mono { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 0.92em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.math {
+  background: var(--code-bg); border-radius: 8px; padding: 6px 14px; margin: 8px 0;
+  overflow-x: auto; overflow-y: hidden;
+}
+.math .katex-display { margin: 6px 0; }
+.katex { font-size: 1.05em; }
+.panel {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; padding: 18px 20px;
+}
+.muted { color: var(--muted); }
+.tag {
+  display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 1px 8px;
+  border-radius: 999px; margin-right: 4px;
+}
+.tag.actor { background: var(--actor-soft); color: var(--actor); }
+.tag.critic { background: var(--critic-soft); color: var(--critic); }
+.tag.env { background: var(--env-soft); color: var(--env); }
+.tag.todo { background: var(--todo-soft); color: var(--todo); }
+
+/* Pipeline */
+.flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.step {
+  flex: 1 1 160px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 12px; position: relative; min-width: 0;
+}
+.step .n {
+  font-size: 0.75rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em;
+}
+.step .t { font-weight: 650; margin: 2px 0 4px; }
+.step p { font-size: 0.9rem; margin: 0; color: var(--muted); }
+.step.env { border-top: 4px solid var(--env); }
+.step.actor { border-top: 4px solid var(--actor); }
+.step.mix { border-top: 4px solid var(--critic); }
+.step.todo { border-top: 4px solid var(--todo); }
+.loopnote { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
+
+/* Controls */
+.controls { display: flex; flex-wrap: wrap; gap: 16px; margin: 10px 0 14px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button {
+  border: 0; background: var(--panel); color: var(--ink); padding: 7px 14px;
+  font: inherit; font-size: 0.92rem; cursor: pointer;
+}
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.ctl-label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 4px; }
+
+/* Network */
+#net { width: 100%; height: auto; display: block; }
+#net text { fill: var(--ink); font-family: inherit; }
+#net .small { font-size: 12px; fill: var(--muted); }
+#net .lbl { font-size: 13px; }
+#net .title { font-size: 15px; font-weight: 650; }
+#net .edge { stroke: var(--edge); stroke-width: 0.6; opacity: 0.55; }
+#net .faded { opacity: 0.22; }
+.netgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.netgrid .panel { padding: 12px 14px; }
+.netgrid h3 { margin: 0 0 6px; }
+.netgrid .actor h3 { color: var(--actor); }
+.netgrid .critic h3 { color: var(--critic); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+.tablewrap { overflow-x: auto; }
+
+/* Algorithm panel */
+.algo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.algo-grid > div { min-width: 0; }
+.blank {
+  border-left: 4px solid var(--todo); background: var(--todo-soft);
+  border-radius: 6px; padding: 8px 12px; margin: 8px 0; font-size: 0.92rem;
+}
+.blank b { color: var(--todo); }
+ul { margin: 6px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.card h3 { margin-top: 0; }
+
+@media (max-width: 720px) {
+  .netgrid, .algo-grid, .cards { grid-template-columns: 1fr; }
+  h1 { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Policy Gradient Code Guide</h1>
+<p class="lead">How <code>policy_gradient.py</code> is organized: one file, one network
+class, and three training functions for REINFORCE, A2C and PPO (Chapter&nbsp;8).</p>
+
+<div class="panel">
+  <p><b>The switch.</b> The line <code>algo = 'reinforce'</code> at the top picks the
+  algorithm. The training loop calls only <code>TRAIN[algo]</code>, so you can finish
+  one algorithm, set <code>algo</code> to it, and run it while the others still have
+  blanks.</p>
+  <p><b>The blanks.</b> Each blank is a call <code>todo('...')</code>. Replace the whole
+  call with your expression. If you run an algorithm that still has a blank, the program
+  stops with <code>NotImplementedError: TODO in a2c: ...</code>, which names the
+  blank.</p>
+</div>
+
+<h2>1. One episode, one update</h2>
+<p>All three algorithms share the same loop. They differ only in step 5.</p>
+<div class="flow">
+  <div class="step env">
+    <div class="n">STEP 1</div>
+    <div class="t">Reset</div>
+    <p><code>env.reset()</code> gives the first state $S_0$.</p>
+  </div>
+  <div class="step actor">
+    <div class="n">STEP 2</div>
+    <div class="t">Act and store</div>
+    <p><code>pi.act(state)</code> samples $A_t$ and stores
+    <code>log_prob</code>, <code>state</code>, <code>action</code>.</p>
+  </div>
+  <div class="step env">
+    <div class="n">STEP 3</div>
+    <div class="t">Step the env</div>
+    <p><code>env.step(action)</code> returns $R_{t+1}$, stored in
+    <code>pi.rewards</code>. Repeat 2&ndash;3 until <code>done</code> or
+    <code>truncated</code>.</p>
+  </div>
+  <div class="step mix">
+    <div class="n">STEP 4</div>
+    <div class="t">Last value</div>
+    <p><code>last_value</code> $=0$ if the episode terminated, else the critic's
+    $v(S_T)$. See section&nbsp;4.</p>
+  </div>
+  <div class="step todo">
+    <div class="n">STEP 5</div>
+    <div class="t">Train</div>
+    <p><code>TRAIN[algo](pi, optimizer, last_value)</code> computes the loss and
+    updates the weights. <b>Your blanks are here.</b></p>
+  </div>
+</div>
+<p class="loopnote">Then <code>pi.reset_on_policy()</code> clears the stored lists: the
+methods are on-policy, so each episode is used once and thrown away. This repeats for
+100 episodes, and the best policy is saved to <code>{env_name}_{algo}.pth</code>.</p>
+
+<h2>2. The network: two separate MLPs</h2>
+<p>The class <code>Pi</code> holds two networks that share <b>no layers</b>. Both read
+the same state $s$.</p>
+
+<div class="controls">
+  <div>
+    <span class="ctl-label">Environment</span>
+    <div class="seg" id="envSeg">
+      <button type="button" data-env="cartpole" aria-pressed="true">CartPole-v1</button>
+      <button type="button" data-env="lunar" aria-pressed="false">LunarLander-v3</button>
+    </div>
+  </div>
+  <div>
+    <span class="ctl-label">Algorithm (also controls section 3)</span>
+    <div class="seg" id="algoSeg">
+      <button type="button" data-algo="reinforce" aria-pressed="true">REINFORCE</button>
+      <button type="button" data-algo="a2c" aria-pressed="false">A2C</button>
+      <button type="button" data-algo="ppo" aria-pressed="false">PPO</button>
+    </div>
+  </div>
+</div>
+
+<div class="panel" style="padding:10px">
+  <svg id="net" viewBox="0 0 900 520" role="img"
+       aria-label="Actor and critic networks drawn as layers of nodes"></svg>
+</div>
+
+<div class="netgrid">
+  <div class="panel actor">
+    <h3>Actor $\pi(a\mid s;\theta)$ &mdash; <code>self.model</code></h3>
+    <div class="mono" id="actorShape"></div>
+    <p class="muted" style="font-size:0.9rem">Outputs one <b>logit</b> per action.
+    <code>Categorical(logits=...)</code> turns them into probabilities with soft-max,
+    the same soft-max as the action preferences $h(s,a,\theta)$ in Chapter&nbsp;7.</p>
+    <p id="actorParams"></p>
+  </div>
+  <div class="panel critic">
+    <h3>Critic $v(s;\mathbf{w})$ &mdash; <code>self.critic</code></h3>
+    <div class="mono" id="criticShape"></div>
+    <p class="muted" style="font-size:0.9rem">Outputs a single number: the estimated
+    value of the state. Used by A2C and PPO as the baseline, and to bootstrap after
+    truncation.</p>
+    <p id="criticParams"></p>
+  </div>
+</div>
+
+<h2>3. What each algorithm trains</h2>
+<div class="panel" id="algoPanel"></div>
+
+<h2>4. Termination vs. truncation</h2>
+<div class="cards">
+  <div class="card">
+    <h3><span class="tag env">done = True</span> terminated</h3>
+    <p>The episode really ended: the pole fell, or the lander crashed or landed. No
+    reward follows, so $v(S_T)=0$ and <code>last_value = 0.0</code>.</p>
+  </div>
+  <div class="card">
+    <h3><span class="tag critic">truncated = True</span> time limit</h3>
+    <p>The episode was cut at <span id="limitTxt">500</span> steps, but the task would
+    have continued. The return still has a tail, so A2C and PPO start
+    <code>compute_returns</code> from the critic's estimate $v(S_T)$. REINFORCE has no
+    trained critic and always starts from $0$.</p>
+  </div>
+</div>
+<p class="muted" style="margin-top:10px"><code>compute_returns</code> runs backward,
+$G_t = R_{t+1} + \gamma\, G_{t+1}$, starting from $G_T =$ <code>last_value</code>: the
+same loop as HW&nbsp;2.</p>
+
+<h2>5. Tensor shapes</h2>
+<p class="muted">$T$ is the length of the episode.</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Name in <code>train_*</code></th><th>Shape</th><th>Comes from</th></tr></thead>
+  <tbody id="shapeRows"></tbody>
+</table>
+</div>
+
+</main>
+
+<script>
+(function () {
+  var ENVS = {
+    cartpole: {
+      name: 'CartPole-v1', limit: 500,
+      inputs: ['cart position', 'cart velocity', 'pole angle', 'pole angular velocity'],
+      actions: ['push left', 'push right'],
+      actorParams: 450, criticParams: 385
+    },
+    lunar: {
+      name: 'LunarLander-v3', limit: 1000,
+      inputs: ['x', 'y', 'x velocity', 'y velocity', 'angle', 'angular velocity',
+               'left leg contact', 'right leg contact'],
+      actions: ['do nothing', 'fire left engine', 'fire main engine', 'fire right engine'],
+      actorParams: 836, criticParams: 641
+    }
+  };
+
+  var ALGOS = {
+    reinforce: {
+      critic: false,
+      uses: String.raw`<span class="tag actor">actor</span> only. The critic exists but gets no gradient.`,
+      slide: 'Slide &ldquo;REINFORCE with Neural Networks&rdquo;',
+      math: [
+        String.raw`\theta \leftarrow \theta + \alpha\, G_t\, \nabla_\theta \log \pi(A_t \mid S_t;\theta)`
+      ],
+      flow: [
+        String.raw`<code>returns</code> $= G_t$, computed from $0$ (no bootstrapping).`,
+        String.raw`<code>log_probs</code> $= \log\pi(A_t\mid S_t;\theta)$, stored by <code>act()</code>.`,
+        'The optimizer <b>minimizes</b>, so the loss is the <b>negative</b> of the gradient-ascent term.',
+        String.raw`<code>torch.sum</code> adds the $T$ steps into one loss; one optimizer step per episode.`
+      ],
+      blanks: [
+        ['loss', 'from <code>log_probs</code> and <code>returns</code>']
+      ]
+    },
+    a2c: {
+      critic: true,
+      uses: '<span class="tag actor">actor</span> and <span class="tag critic">critic</span>, one Adam optimizer for both.',
+      slide: 'Slides &ldquo;Reducing Variance with a Baseline&rdquo; and &ldquo;Advantage Actor&ndash;Critic&rdquo;',
+      math: [
+        String.raw`A(s_t,a_t) = Q(s_t,a_t) - V(s_t) \;\approx\; G_t - v(S_t)`,
+        String.raw`\theta \leftarrow \theta + \alpha\, \nabla_\theta \log\pi(A_t\mid S_t;\theta)\, A(s_t,a_t)`
+      ],
+      flow: [
+        String.raw`<code>values</code> $= v(S_t)$ for every step, from <code>pi.critic</code>.`,
+        String.raw`Actor term: like REINFORCE, with the advantage in place of $G_t$.`,
+        String.raw`<b>Why <code>.detach()</code>?</b> The advantage contains $v(S_t)$. Without detach, the actor loss would also push the critic. With it, the actor term trains only $\theta$, and the critic term trains only $\mathbf{w}$.`,
+        String.raw`Critic term: squared error between $v(S_t)$ and $G_t$.`
+      ],
+      blanks: [
+        ['advantages', 'from <code>returns</code> and <code>values</code>'],
+        ['actor_loss', 'from <code>log_probs</code> and <code>advantages</code> (use <code>.detach()</code>)'],
+        ['critic_loss', 'from <code>advantages</code>']
+      ]
+    },
+    ppo: {
+      critic: true,
+      uses: '<span class="tag actor">actor</span> and <span class="tag critic">critic</span>, <b>K = 4</b> updates on the same episode.',
+      slide: 'Slides &ldquo;PPO Objective Function&rdquo; and &ldquo;PPO Full Objective&rdquo;',
+      math: [
+        String.raw`r_t(\theta) = \frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta_\text{old}}(a_t\mid s_t)}`,
+        String.raw`L^\text{CLIP} = \mathbb{E}_t\!\left[\min\!\big(r_t \hat A_t,\ \operatorname{clip}(r_t, 1-\epsilon, 1+\epsilon)\,\hat A_t\big)\right]`,
+        String.raw`L^\text{PPO} = \mathbb{E}_t\!\left[L^\text{CLIP} - c_1\big(V(s_t) - V^\text{target}_t\big)^2 + c_2\, H[\pi](s_t)\right]`
+      ],
+      flow: [
+        String.raw`<code>old_log_probs</code> $= \log\pi_{\theta_\text{old}}$, detached once, so it stays fixed for all $K$ epochs.`,
+        String.raw`<code>advantages</code> $= \hat A_t$, computed once under <code>torch.no_grad()</code>, as in A2C.`,
+        String.raw`Each epoch recomputes <code>log_probs</code> from the <b>current</b> actor. That is why <code>act()</code> stores the states and actions.`,
+        String.raw`In epoch 1 the actor has not changed yet, so $r_t = 1$ exactly. The clip starts to matter from epoch 2.`,
+        String.raw`PPO uses <code>torch.mean</code> for $\mathbb{E}_t$, not <code>torch.sum</code>.`
+      ],
+      blanks: [
+        ['ratio', String.raw`from <code>log_probs</code> and <code>old_log_probs</code>, using $a/b = \exp(\log a - \log b)$`],
+        ['clipped', String.raw`$\operatorname{clip}(r_t, 1-\epsilon, 1+\epsilon)$ with <code>torch.clamp</code>`],
+        ['l_clip', 'from <code>ratio</code>, <code>clipped</code>, <code>advantages</code> with <code>torch.min</code>'],
+        ['loss', 'from <code>l_clip</code>, <code>value_loss</code>, <code>pd.entropy()</code> with <code>torch.mean</code>']
+      ]
+    }
+  };
+
+  var state = { env: 'cartpole', algo: 'reinforce' };
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function renderMath(root) {
+    if (!window.renderMathInElement) return;  // KaTeX not loaded yet
+    window.renderMathInElement(root, {
+      delimiters: [
+        { left: '\\[', right: '\\]', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function column(n, y0, y1) {
+    var ys = [];
+    if (n === 1) return [(y0 + y1) / 2];
+    for (var i = 0; i < n; i++) ys.push(y0 + (y1 - y0) * i / (n - 1));
+    return ys;
+  }
+
+  function drawNet() {
+    var svg = document.getElementById('net');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var env = ENVS[state.env], algo = ALGOS[state.algo];
+    var css = getComputedStyle(document.documentElement);
+    var cA = css.getPropertyValue('--actor').trim(), cC = css.getPropertyValue('--critic').trim();
+    var cE = css.getPropertyValue('--env').trim(), cP = css.getPropertyValue('--panel').trim();
+
+    var xIn = 190, xH = 380, xOut = 530, xHead = 705;
+    var inYs = column(env.inputs.length, 150, 370);
+    var aH = column(7, 40, 210), cH = column(7, 310, 480);
+    var outYs = column(env.actions.length, 125 - 15 * (env.actions.length - 1), 125 + 15 * (env.actions.length - 1));
+    var vY = 395;
+
+    var gA = el('g', {}), gC = el('g', { 'class': algo.critic ? '' : 'faded' }), gI = el('g', {});
+
+    // Edges
+    inYs.forEach(function (y) {
+      aH.forEach(function (h, j) { if (j !== 3) gA.appendChild(el('line', { x1: xIn, y1: y, x2: xH, y2: h, 'class': 'edge' })); });
+      cH.forEach(function (h, j) { if (j !== 3) gC.appendChild(el('line', { x1: xIn, y1: y, x2: xH, y2: h, 'class': 'edge' })); });
+    });
+    aH.forEach(function (h, j) {
+      if (j === 3) return;
+      outYs.forEach(function (o) { gA.appendChild(el('line', { x1: xH, y1: h, x2: xOut, y2: o, 'class': 'edge' })); });
+    });
+    cH.forEach(function (h, j) {
+      if (j === 3) return;
+      gC.appendChild(el('line', { x1: xH, y1: h, x2: xOut, y2: vY, 'class': 'edge' }));
+    });
+
+    // Input nodes
+    gI.appendChild(el('text', { x: xIn, y: 108, 'text-anchor': 'middle', 'class': 'title' }, 'state s'));
+    gI.appendChild(el('text', { x: xIn, y: 126, 'text-anchor': 'middle', 'class': 'small' }, env.inputs.length + ' numbers'));
+    inYs.forEach(function (y, i) {
+      gI.appendChild(el('circle', { cx: xIn, cy: y, r: 8, fill: cP, stroke: cE, 'stroke-width': 2 }));
+      gI.appendChild(el('text', { x: xIn - 16, y: y + 4, 'text-anchor': 'end', 'class': 'lbl' }, env.inputs[i]));
+    });
+
+    function hidden(g, ys, color, label) {
+      ys.forEach(function (y, j) {
+        if (j === 3) { g.appendChild(el('text', { x: xH, y: y + 6, 'text-anchor': 'middle', 'class': 'lbl' }, '⋮')); return; }
+        g.appendChild(el('circle', { cx: xH, cy: y, r: 8, fill: cP, stroke: color, 'stroke-width': 2 }));
+      });
+      g.appendChild(el('text', { x: xH + 18, y: ys[6] + 4, 'class': 'small' }, label));
+    }
+    hidden(gA, aH, cA, '64 units, ReLU');
+    hidden(gC, cH, cC, '64 units, ReLU');
+
+    // Actor outputs and head
+    outYs.forEach(function (y, i) {
+      gA.appendChild(el('circle', { cx: xOut, cy: y, r: 8, fill: cA, stroke: cA, 'stroke-width': 2 }));
+      gA.appendChild(el('text', { x: xOut + 14, y: y + 4, 'class': 'small' }, env.actions[i]));
+    });
+    gA.appendChild(el('text', { x: xOut, y: 40, 'text-anchor': 'middle', 'class': 'small' }, 'logits'));
+    gA.appendChild(el('line', { x1: xOut + 125, y1: 125, x2: xHead - 6, y2: 125, stroke: cA, 'stroke-width': 1.5 }));
+    gA.appendChild(el('path', { d: 'M' + (xHead - 6) + ',119 L' + xHead + ',125 L' + (xHead - 6) + ',131 Z', fill: cA }));
+    gA.appendChild(el('rect', { x: xHead, y: 95, width: 175, height: 60, rx: 8, fill: 'none', stroke: cA, 'stroke-width': 1.5 }));
+    gA.appendChild(el('text', { x: xHead + 87, y: 120, 'text-anchor': 'middle', 'class': 'lbl' }, 'soft-max → Categorical'));
+    gA.appendChild(el('text', { x: xHead + 87, y: 140, 'text-anchor': 'middle', 'class': 'small' }, 'sample a, log π(a|s)'));
+    gA.appendChild(el('text', { x: xH, y: 22, 'text-anchor': 'middle', 'class': 'title', style: 'fill:' + cA }, 'Actor  π(a | s; θ)'));
+
+    // Critic output
+    gC.appendChild(el('circle', { cx: xOut, cy: vY, r: 9, fill: cC, stroke: cC, 'stroke-width': 2 }));
+    gC.appendChild(el('text', { x: xOut + 16, y: vY + 5, 'class': 'lbl' }, 'v(s)  one number'));
+    gC.appendChild(el('text', { x: xH, y: 506, 'text-anchor': 'middle', 'class': 'title', style: 'fill:' + cC },
+      algo.critic ? 'Critic  v(s; w)' : 'Critic  v(s; w)  (not trained in REINFORCE)'));
+
+    svg.appendChild(gC); svg.appendChild(gA); svg.appendChild(gI);
+
+    var n = env.inputs.length, m = env.actions.length;
+    document.getElementById('actorShape').textContent =
+      'Linear(' + n + ', 64) → ReLU → Linear(64, ' + m + ')';
+    document.getElementById('criticShape').textContent =
+      'Linear(' + n + ', 64) → ReLU → Linear(64, 1)';
+    document.getElementById('actorParams').innerHTML =
+      '<b>' + env.actorParams + '</b> parameters: ' + n + '&times;64 + 64 + 64&times;' + m + ' + ' + m + '.';
+    document.getElementById('criticParams').innerHTML =
+      '<b>' + env.criticParams + '</b> parameters: ' + n + '&times;64 + 64 + 64&times;1 + 1.';
+    document.getElementById('limitTxt').textContent = env.limit;
+
+    var rows = [
+      ['states', '[T, ' + n + ']', '<code>torch.stack(pi.states)</code>, stored by <code>act()</code>'],
+      ['actions', '[T]', '<code>torch.stack(pi.actions)</code>, stored by <code>act()</code>'],
+      ['log_probs', '[T]', '<code>torch.stack(pi.log_probs)</code>, stored by <code>act()</code>'],
+      ['returns', '[T]', '<code>compute_returns(pi.rewards, last_value)</code>'],
+      ['values', '[T]', '<code>pi.critic(states)</code> is [T, 1]; <code>.squeeze(-1)</code> makes it [T]'],
+      ['pi(states)', '[T, ' + m + ']', 'logits for every step (PPO recomputes these)']
+    ];
+    document.getElementById('shapeRows').innerHTML = rows.map(function (r) {
+      return '<tr><td><code>' + r[0] + '</code></td><td class="mono">' + r[1] + '</td><td>' + r[2] + '</td></tr>';
+    }).join('');
+  }
+
+  function drawAlgo() {
+    var a = ALGOS[state.algo];
+    var fn = 'train_' + state.algo;
+    var html = '';
+    html += '<p><b><code>' + fn + '</code></b> uses ' + a.uses + '</p>';
+    html += '<div class="algo-grid"><div>';
+    html += '<h3>' + a.slide + '</h3><div class="math">';
+    a.math.forEach(function (m) { html += '\\[' + m + '\\]'; });
+    html += '</div>';
+    html += '<h3>Blanks in <code>' + fn + '</code></h3>';
+    a.blanks.forEach(function (b, i) {
+      html += '<div class="blank"><b>TODO ' + (i + 1) + '</b> &nbsp;<code>' + b[0] + ' = todo(...)</code><br>' + b[1] + '</div>';
+    });
+    html += '</div><div><h3>What happens in the function</h3><ul>';
+    a.flow.forEach(function (f) { html += '<li>' + f + '</li>'; });
+    html += '</ul></div></div>';
+    var panel = document.getElementById('algoPanel');
+    panel.innerHTML = html;
+    renderMath(panel);
+  }
+
+  function bind(segId, key) {
+    var seg = document.getElementById(segId);
+    seg.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button');
+      if (!b) return;
+      state[key] = b.getAttribute('data-' + key);
+      Array.prototype.forEach.call(seg.querySelectorAll('button'), function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      drawNet(); drawAlgo();
+    });
+  }
+
+  bind('envSeg', 'env');
+  bind('algoSeg', 'algo');
+  drawNet(); drawAlgo();
+  // KaTeX loads with `defer`, which runs before DOMContentLoaded.
+  document.addEventListener('DOMContentLoaded', function () { renderMath(document.body); });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', drawNet);
+  }
+})();
+</script>
+{% include analytics.html %}
+</body>
+</html>
