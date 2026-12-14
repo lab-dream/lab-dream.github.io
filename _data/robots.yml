@@ -7,6 +7,8 @@
 #    name     : 화면에 보일 이름 (번역하지 않음)
 #    maker    : 제조사
 #    image    : (선택) 사진 경로. 없으면 사진 없는 카드로 표시
+#    images   : (선택) 사진 여러 장이면 image 대신 목록으로 적기 → 카드 안에서 슬라이드
+#               예) images: [/images/igris.jpg, /images/igris_2.jpg]
 #    soon     : (선택) true 면 '도입 예정 / Coming soon' 표시
 #    summary_ko / summary_en : 한 줄 소개
 #    tags     : 키워드 (언어별로 다르면 tags_ko / tags_en)

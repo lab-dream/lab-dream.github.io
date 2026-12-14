@@ -26,13 +26,14 @@
     onScroll();
   }
 
-  // Home hero gallery — 5.5초마다 크로스페이드, 마우스/포커스 시 멈춤, 모션 줄이기 설정 존중
+  // 사진 갤러리(홈 히어로, 로봇 카드) — 5.5초마다 크로스페이드, 마우스/포커스 시 멈춤, 모션 줄이기 설정 존중
   document.querySelectorAll("[data-gallery]").forEach(function (gal) {
     var slides = gal.querySelectorAll(".gallery__slide");
     if (slides.length < 2) return;
     var dots = gal.querySelectorAll("[data-go]");
     var caption = gal.querySelector(".gallery__caption");
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // data-gallery-manual(로봇 카드 등): 자동 넘김 없이 버튼·점·스와이프로만 넘김
+    var reduce = gal.hasAttribute("data-gallery-manual") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var index = 0, timer = null, paused = false;
 
     var show = function (i) {

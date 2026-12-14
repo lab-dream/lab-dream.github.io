@@ -11,8 +11,32 @@ layout: page
       <div class="robot-grid">
         {%- for r in g.robots %}
         <article class="robot">
-          {%- if r.image %}
-          <div class="robot__media"><img src="{{ r.image | relative_url }}" alt="{{ r.maker }} {{ r.name }}" loading="lazy"></div>
+          {%- assign imgs = r.images %}
+          {%- if imgs == nil and r.image %}{% assign imgs = r.image | split: "|||" %}{% endif %}
+          {%- if imgs and imgs.size > 1 %}
+          <div class="robot__media gallery gallery--card" data-gallery data-gallery-manual aria-roledescription="carousel" aria-label="{{ r.maker }} {{ r.name }}">
+            <div class="gallery__viewport">
+              {%- for im in imgs %}
+              <div class="gallery__slide{% if forloop.first %} is-active{% endif %}" role="group" aria-roledescription="slide"
+                   aria-label="{{ t.home.gallery_photo }} {{ forloop.index }} / {{ imgs.size }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+                <img src="{{ im | relative_url }}" alt="{{ r.maker }} {{ r.name }} ({{ forloop.index }}/{{ imgs.size }})" loading="lazy">
+              </div>
+              {%- endfor %}
+              <div class="gallery__bar">
+                <span class="gallery__controls">
+                  <button class="gallery__btn" type="button" data-prev aria-label="{{ t.home.gallery_prev }}">‹</button>
+                  <span class="gallery__dots">
+                    {%- for im in imgs %}
+                    <button class="gallery__dot" type="button" data-go="{{ forloop.index0 }}" aria-label="{{ t.home.gallery_photo }} {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+                    {%- endfor %}
+                  </span>
+                  <button class="gallery__btn" type="button" data-next aria-label="{{ t.home.gallery_next }}">›</button>
+                </span>
+              </div>
+            </div>
+          </div>
+          {%- elsif imgs %}
+          <div class="robot__media"><img src="{{ imgs.first | relative_url }}" alt="{{ r.maker }} {{ r.name }}" loading="lazy"></div>
           {%- endif %}
           <div class="robot__body">
             <p class="robot__maker">{{ r.maker }}{% if r.soon %} <span class="robot__soon">{{ t.robots.soon }}</span>{% endif %}</p>

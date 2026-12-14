@@ -648,6 +648,10 @@ a.project__badge:hover { background: var(--burgundy); color: #fff; }
 .robot__soon { margin-left: 6px; font-size: 11px; letter-spacing: .08em; color: var(--wine); background: var(--champagne-grad); padding: 3px 7px; border-radius: 5px; }
 .robot h3 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
 .robot__summary { color: var(--ink-soft); font-size: 14.5px; line-height: 1.7; }
+/* 로봇 카드 사진 슬라이드 — 홈 갤러리 구조를 밝은 카드용으로 */
+.gallery--card .gallery__viewport { border-radius: 0; box-shadow: none; background: var(--ivory); }
+.gallery--card .gallery__slide img { object-fit: contain; }
+.gallery--card .gallery__bar { justify-content: flex-end; padding: 0 12px 12px; }
 .robot__link { font-size: 13.5px; font-weight: 600; color: var(--burgundy); }
 
 /* ---------- Awards & press (News page) ---------- */
