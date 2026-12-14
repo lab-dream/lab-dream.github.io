@@ -33,6 +33,7 @@
 
     - name: IGRIS-C MAX
       maker: ROBROS
+      images: [/images/igris_max.gif, /images/igris_max.jpg]
       summary_ko: >-
         IGRIS-C보다 무거운 물체를 다루도록 설계된 ROBROS 휴머노이드. 고하중 양팔 조작 연구용.
       summary_en: >-
@@ -42,6 +43,7 @@
 
     - name: G1
       maker: Unitree
+      images: [/images/g1.gif, /images/g1.jpg]
       summary_ko: >-
         키 약 1.3m 소형 이족 보행 휴머노이드. 보행과 전신 동작 연구용.
       summary_en: >-
@@ -93,6 +95,7 @@
   robots:
     - name: Franka Research 3 (FR3)
       maker: Franka Robotics
+      image: /images/fr3.jpg
       summary_ko: >-
         모든 관절에 토크 센서를 단 7자유도 연구용 로봇 팔. 가반하중 3kg, 작업 반경 855mm.
         임피던스 제어와 접촉이 많은 조작 연구에 활용.
