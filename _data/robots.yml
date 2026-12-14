@@ -53,7 +53,7 @@
 
     - name: AI Sapiens
       maker: ROBOTIS
-      soon: true
+      image: /images/k1.jpg
       summary_ko: >-
         DYNAMIXEL 액추에이터 기반 오픈소스 이족 보행 휴머노이드. 보행 강화학습과 모방학습 연구용.
       summary_en: >-
